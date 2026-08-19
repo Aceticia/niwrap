@@ -34,7 +34,7 @@
       "command-line-flag": "-t",
       "id": "transform_output",
       "name": "Output Transform",
-      "type": "File",
+      "type": "String",
       "optional": true,
       "description": "Output transform file for registration. Can be a text file for linear or an image file for deformable registration.",
       "value-key": "[TRANSFORM_OUTPUT]"
@@ -75,6 +75,7 @@
       "id": "threads",
       "name": "Number of Threads",
       "type": "Number",
+      "integer": true,
       "optional": true,
       "description": "Number of TensorFlow threads to utilize. Defaults to the number of cores.",
       "value-key": "[THREADS]"
@@ -101,6 +102,7 @@
       "id": "extent",
       "name": "Extent",
       "type": "Number",
+      "integer": true,
       "value-choices": [
         192,
         256
@@ -138,7 +140,7 @@
     {
       "id": "transform_output_file",
       "name": "Transform Output File",
-      "path-template": "[TRANS_OUTPUT]",
+      "path-template": "[TRANSFORM_OUTPUT]",
       "description": "Transform file resulting from registration."
     }
   ],
