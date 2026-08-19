@@ -210,13 +210,13 @@
     {
       "name": "Mean img",
       "id": "mean_img",
-      "path-template": "[OUT_FILE]_mean_reg.ext",
+      "path-template": "[OUT_FILE]_mean_reg.nii.gz",
       "description": "Mean timeseries image (if mean_vol=true)."
     },
     {
       "name": "Out file",
       "id": "out_file",
-      "path-template": "[OUT_FILE]",
+      "path-template": "[OUT_FILE].nii.gz",
       "description": "Motion-corrected timeseries."
     },
     {
@@ -240,14 +240,38 @@
     {
       "name": "Std img",
       "id": "std_img",
-      "path-template": "[OUT_FILE]_sigma.ext",
+      "path-template": "[OUT_FILE]_sigma.nii.gz",
       "description": "Standard deviation image."
     },
     {
       "name": "Variance img",
       "id": "variance_img",
-      "path-template": "[OUT_FILE]_variance.ext",
+      "path-template": "[OUT_FILE]_variance.nii.gz",
       "description": "Variance image."
+    },
+    {
+      "name": "Mat dir",
+      "id": "mat_dir",
+      "path-template": "[OUT_FILE].mat",
+      "description": "Directory of transformation matrices, one MAT_<vol> file per volume (if save_mats=true)."
+    },
+    {
+      "name": "Meanvol img",
+      "id": "meanvol_img",
+      "path-template": "[OUT_FILE]_meanvol.nii.gz",
+      "description": "Mean image over the timeseries (if stats_imgs=true)."
+    },
+    {
+      "name": "Rmsabs mean file",
+      "id": "rmsabs_mean_file",
+      "path-template": "[OUT_FILE]_abs_mean.rms",
+      "description": "Mean absolute displacement over the timeseries."
+    },
+    {
+      "name": "Rmsrel mean file",
+      "id": "rmsrel_mean_file",
+      "path-template": "[OUT_FILE]_rel_mean.rms",
+      "description": "Mean relative displacement over the timeseries."
     }
   ],
   "schema-version": "0.5+styx"
