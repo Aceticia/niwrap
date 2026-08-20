@@ -11,7 +11,8 @@
       "type": "File",
       "optional": false,
       "id": "input_image",
-      "name": "Input image or folder"
+      "name": "Input image or folder",
+      "command-line-flag": "--i"
     },
     {
       "description": "Segmentation output(s). Must be a folder if --i designates a folder.",
@@ -19,7 +20,8 @@
       "type": "String",
       "optional": false,
       "id": "output_segmentation",
-      "name": "Output segmentation"
+      "name": "Output segmentation",
+      "command-line-flag": "--o"
     },
     {
       "command-line-flag": "--parc",
@@ -59,7 +61,8 @@
       "type": "String",
       "optional": true,
       "id": "output_volume",
-      "name": "Output volume file"
+      "name": "Output volume file",
+      "command-line-flag": "--vol"
     },
     {
       "description": "Output CSV file with QC scores for all subjects.",
@@ -67,7 +70,8 @@
       "type": "String",
       "optional": true,
       "id": "output_qc",
-      "name": "Output quality control file"
+      "name": "Output quality control file",
+      "command-line-flag": "--qc"
     },
     {
       "description": "Posteriors output(s). Must be a folder if --i designates a folder.",
@@ -75,7 +79,8 @@
       "type": "String",
       "optional": true,
       "id": "output_posteriors",
-      "name": "Output posteriors"
+      "name": "Output posteriors",
+      "command-line-flag": "--post"
     },
     {
       "description": "Resampled image(s). Must be a folder if --i is a folder.",
@@ -83,7 +88,8 @@
       "type": "String",
       "optional": true,
       "id": "resampled_images",
-      "name": "Resampled images"
+      "name": "Resampled images",
+      "command-line-flag": "--resample"
     },
     {
       "value-key": "[IMAGE_PATCH_SIZE]",
@@ -92,7 +98,9 @@
       "list": true,
       "optional": true,
       "id": "image_patch_size",
-      "name": "Image patch size"
+      "name": "Image patch size",
+      "command-line-flag": "--crop",
+      "integer": true
     },
     {
       "description": "Number of cores to be used. Default is 1.",
@@ -100,7 +108,9 @@
       "type": "Number",
       "optional": true,
       "id": "threads",
-      "name": "Threads"
+      "name": "Threads",
+      "command-line-flag": "--threads",
+      "integer": true
     },
     {
       "command-line-flag": "--cpu",
@@ -124,7 +134,8 @@
       "type": "String",
       "optional": true,
       "id": "photo_synthseg",
-      "name": "Photo-SynthSeg mode"
+      "name": "Photo-SynthSeg mode",
+      "command-line-flag": "--photo"
     }
   ],
   "output-files": [
