@@ -147,7 +147,7 @@
     },
     {
       "command-line-flag": "--in_type",
-      "description": "Specify input file type",
+      "description": "Input file FORMAT -- the `-it` flag (cor, mgh, mgz, minc, analyze, spm, dicom, afni, bshort, bfloat, ...; see mri_convert --help for the full list). Use it when the filename extension is absent or misleading. This does not set the voxel data type.",
       "id": "in_type",
       "name": "Input Type",
       "type": "String",
@@ -156,7 +156,7 @@
     },
     {
       "command-line-flag": "--out_type",
-      "description": "Specify output file type",
+      "description": "Output file FORMAT -- the `-ot` flag (cor, mgh, mgz, minc, analyze, spm, dicom, afni, bshort, bfloat, ...; see mri_convert --help for the full list). This is NOT the voxel data type: use `out_data_type` (-odt) for that.",
       "id": "out_type",
       "name": "Output Type",
       "type": "String",
