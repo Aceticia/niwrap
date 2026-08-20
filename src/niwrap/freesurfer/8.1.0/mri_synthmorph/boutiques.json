@@ -1,0 +1,323 @@
+{
+  "name": "mri_synthmorph",
+  "tool-version": "8.1.0",
+  "author": "FreeSurfer Developers",
+  "description": "Deep-learning registration of 3D brain images without preprocessing. FreeSurfer 8 splits the tool into subcommands: register estimates a transform, apply resamples an image through an existing one.",
+  "command-line": "mri_synthmorph [SUBCOMMAND]",
+  "schema-version": "0.5+styx",
+  "inputs": [
+    {
+      "id": "subcommand",
+      "name": "Subcommand",
+      "value-key": "[SUBCOMMAND]",
+      "optional": false,
+      "description": "Which mri_synthmorph subcommand to run.",
+      "type": [
+        {
+          "id": "register",
+          "name": "Register",
+          "description": "Register a moving image to a fixed image.",
+          "command-line": "register [MODEL] [MOVED] [MOVED_INV] [HEADER_ONLY] [TRANS] [TRANS_INV] [INIT] [MID_SPACE] [THREADS] [GPU] [LAMBDA] [STEPS] [EXTENT] [WEIGHTS] [MOVING] [FIXED]",
+          "inputs": [
+            {
+              "id": "transformation_model",
+              "name": "Transformation model",
+              "type": "String",
+              "optional": true,
+              "command-line-flag": "-m",
+              "value-key": "[MODEL]",
+              "description": "Transformation model (joint, deform, affine, rigid). Defaults to joint.",
+              "value-choices": [
+                "joint",
+                "deform",
+                "affine",
+                "rigid"
+              ]
+            },
+            {
+              "id": "moved_output",
+              "name": "Moved output",
+              "type": "String",
+              "optional": true,
+              "command-line-flag": "-o",
+              "value-key": "[MOVED]",
+              "description": "Save moving registered to fixed."
+            },
+            {
+              "id": "moved_output_inverse",
+              "name": "Moved output (fixed to moving)",
+              "type": "String",
+              "optional": true,
+              "command-line-flag": "-O",
+              "value-key": "[MOVED_INV]",
+              "description": "Save fixed registered to moving."
+            },
+            {
+              "id": "header_only",
+              "name": "Header only",
+              "type": "Flag",
+              "optional": true,
+              "command-line-flag": "-H",
+              "value-key": "[HEADER_ONLY]",
+              "description": "Update the voxel-to-world matrix instead of resampling when saving images with -o and -O. For matrix transforms only."
+            },
+            {
+              "id": "transform_output",
+              "name": "Transform output",
+              "type": "String",
+              "optional": true,
+              "command-line-flag": "-t",
+              "value-key": "[TRANS]",
+              "description": "Save the transform from moving to fixed, including any initialization."
+            },
+            {
+              "id": "transform_output_inverse",
+              "name": "Inverse transform output",
+              "type": "String",
+              "optional": true,
+              "command-line-flag": "-T",
+              "value-key": "[TRANS_INV]",
+              "description": "Save the transform from fixed to moving, including any initialization."
+            },
+            {
+              "id": "init_transform",
+              "name": "Initial transform",
+              "type": "File",
+              "optional": true,
+              "command-line-flag": "-i",
+              "value-key": "[INIT]",
+              "description": "Apply an initial matrix transform to moving before the registration."
+            },
+            {
+              "id": "mid_space",
+              "name": "Mid-space initialization",
+              "type": "Flag",
+              "optional": true,
+              "command-line-flag": "-M",
+              "value-key": "[MID_SPACE]",
+              "description": "Apply half the initial matrix transform to moving and (the inverse of) the other half to fixed, for symmetry. Requires init_transform."
+            },
+            {
+              "id": "threads",
+              "name": "Threads",
+              "type": "Number",
+              "optional": true,
+              "command-line-flag": "-j",
+              "value-key": "[THREADS]",
+              "description": "Number of TensorFlow threads. System default if unspecified.",
+              "integer": true
+            },
+            {
+              "id": "gpu_flag",
+              "name": "Use GPU",
+              "type": "Flag",
+              "optional": true,
+              "command-line-flag": "-g",
+              "value-key": "[GPU]",
+              "description": "Use the GPU in CUDA_VISIBLE_DEVICES, or GPU 0 if unset."
+            },
+            {
+              "id": "regularization",
+              "name": "Regularization",
+              "type": "Number",
+              "optional": true,
+              "command-line-flag": "-r",
+              "value-key": "[LAMBDA]",
+              "description": "Regularization parameter in the open interval (0, 1) for deformable registration. Higher values lead to smoother warps. Defaults to 0.5."
+            },
+            {
+              "id": "steps",
+              "name": "Integration steps",
+              "type": "Number",
+              "optional": true,
+              "command-line-flag": "-n",
+              "value-key": "[STEPS]",
+              "description": "Integration steps for deformable registration. Defaults to 7. Should not be less than 5.",
+              "integer": true
+            },
+            {
+              "id": "extent",
+              "name": "Extent",
+              "type": "Number",
+              "optional": true,
+              "command-line-flag": "-e",
+              "value-key": "[EXTENT]",
+              "description": "Isotropic extent of the registration space in unit voxels (192, 256). Defaults to 256.",
+              "integer": true,
+              "value-choices": [
+                192,
+                256
+              ]
+            },
+            {
+              "id": "model_weights",
+              "name": "Model weights",
+              "value-key": "[WEIGHTS]",
+              "optional": true,
+              "list": true,
+              "description": "Use alternative model weights, exclusively. Repeat to set affine and deformable weights for joint registration.",
+              "type": [
+                {
+                  "id": "modelWeightsFile",
+                  "name": "Model weights file",
+                  "command-line": "-w [WEIGHTS_FILE]",
+                  "description": "One alternative model weights H5 file.",
+                  "inputs": [
+                    {
+                      "id": "weightsFile",
+                      "name": "Weights file",
+                      "type": "File",
+                      "value-key": "[WEIGHTS_FILE]",
+                      "description": "Alternative model weights as an H5 file."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "moving_image",
+              "name": "Moving image",
+              "type": "File",
+              "optional": false,
+              "value-key": "[MOVING]",
+              "description": "Moving (source) image."
+            },
+            {
+              "id": "fixed_image",
+              "name": "Fixed image",
+              "type": "File",
+              "optional": false,
+              "value-key": "[FIXED]",
+              "description": "Fixed (target) image."
+            }
+          ],
+          "output-files": [
+            {
+              "id": "moved_output_file",
+              "name": "Moved image",
+              "path-template": "[MOVED]",
+              "description": "Moving registered to fixed."
+            },
+            {
+              "id": "moved_output_inverse_file",
+              "name": "Inverse moved image",
+              "path-template": "[MOVED_INV]",
+              "description": "Fixed registered to moving."
+            },
+            {
+              "id": "transform_output_file",
+              "name": "Transform",
+              "path-template": "[TRANS]",
+              "description": "Transform from moving to fixed."
+            },
+            {
+              "id": "transform_output_inverse_file",
+              "name": "Inverse transform",
+              "path-template": "[TRANS_INV]",
+              "description": "Transform from fixed to moving."
+            }
+          ]
+        },
+        {
+          "id": "apply",
+          "name": "Apply",
+          "description": "Apply an existing SynthMorph transform to an image.",
+          "command-line": "apply [HEADER_ONLY] [METHOD] [OUT_TYPE] [FILL] [TRANS_IN] [IMAGE] [OUTPUT] [EXTRA_PAIRS]",
+          "inputs": [
+            {
+              "id": "header_only",
+              "name": "Header only",
+              "type": "Flag",
+              "optional": true,
+              "command-line-flag": "-H",
+              "value-key": "[HEADER_ONLY]",
+              "description": "Update the voxel-to-world matrix of output instead of resampling. For matrix transforms only."
+            },
+            {
+              "id": "method",
+              "name": "Interpolation method",
+              "type": "String",
+              "optional": true,
+              "command-line-flag": "-m",
+              "value-key": "[METHOD]",
+              "description": "Interpolation method (linear, nearest). Defaults to linear. Choose nearest for label (segmentation) maps.",
+              "value-choices": [
+                "linear",
+                "nearest"
+              ]
+            },
+            {
+              "id": "output_data_type",
+              "name": "Output data type",
+              "type": "String",
+              "optional": true,
+              "command-line-flag": "-t",
+              "value-key": "[OUT_TYPE]",
+              "description": "Output data type (uint8, uint16, int16, int32, float32). Defaults to float32.",
+              "value-choices": [
+                "uint8",
+                "uint16",
+                "int16",
+                "int32",
+                "float32"
+              ]
+            },
+            {
+              "id": "fill",
+              "name": "Fill value",
+              "type": "Number",
+              "optional": true,
+              "command-line-flag": "-f",
+              "value-key": "[FILL]",
+              "description": "Extrapolation fill value for areas outside the field-of-view of image. Defaults to 0."
+            },
+            {
+              "id": "transform",
+              "name": "Transform",
+              "type": "File",
+              "optional": false,
+              "value-key": "[TRANS_IN]",
+              "description": "Spatial transform estimated by SynthMorph."
+            },
+            {
+              "id": "image",
+              "name": "Input image",
+              "type": "File",
+              "optional": false,
+              "value-key": "[IMAGE]",
+              "description": "Image to transform."
+            },
+            {
+              "id": "output",
+              "name": "Output image",
+              "type": "String",
+              "optional": false,
+              "value-key": "[OUTPUT]",
+              "description": "Path to write the transformed image to."
+            },
+            {
+              "id": "additional_pairs",
+              "name": "Additional image-output pairs",
+              "type": "String",
+              "list": true,
+              "optional": true,
+              "value-key": "[EXTRA_PAIRS]",
+              "description": "Further image/output paths, alternating, processed identically. Must contain an even number of entries. Their outputs are not declared as output-files because the paths are only known to the caller."
+            }
+          ],
+          "output-files": [
+            {
+              "id": "output_image",
+              "name": "Transformed image",
+              "path-template": "[OUTPUT]",
+              "description": "The transformed image."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "output-files": [],
+  "tags": {},
+  "url": "https://github.com/freesurfer/freesurfer"
+}
