@@ -2,7 +2,7 @@
   "name": "mri_convert",
   "author": "FreeSurfer Developers",
   "description": "A general purpose utility for converting between different file formats supported by FreeSurfer",
-  "command-line": "mri_convert [INP_VOLUME] [OUT_VOLUME] [READ_ONLY] [NO_WRITE] [IN_INFO] [OUT_INFO] [IN_STATS] [OUT_STATS] [UPSAMPLE] [FORCE_RAS_GOOD] [APPLY_TRANSFORM] [APPLY_INVERSE_TRANSFORM] [IN_TYPE] [OUT_TYPE] [IN_ORIENTATION] [OUT_ORIENTATION] [SCALE_FACTOR] [BFILE_LITTLE_ENDIAN] [SPHINX]",
+  "command-line": "mri_convert [INP_VOLUME] [OUT_VOLUME] [RESLICE_LIKE] [RESAMPLE_TYPE] [OUT_DATA_TYPE] [READ_ONLY] [NO_WRITE] [IN_INFO] [OUT_INFO] [IN_STATS] [OUT_STATS] [UPSAMPLE] [FORCE_RAS_GOOD] [APPLY_TRANSFORM] [APPLY_INVERSE_TRANSFORM] [IN_TYPE] [OUT_TYPE] [IN_ORIENTATION] [OUT_ORIENTATION] [SCALE_FACTOR] [BFILE_LITTLE_ENDIAN] [SPHINX]",
   "schema-version": "0.5+styx",
   "inputs": [
     {
@@ -20,6 +20,47 @@
       "type": "String",
       "value-key": "[OUT_VOLUME]",
       "optional": false
+    },
+    {
+      "description": "Reslice the input to the grid (dimensions, voxel size and orientation) of this volume.",
+      "value-key": "[RESLICE_LIKE]",
+      "type": "File",
+      "optional": true,
+      "id": "reslice_like",
+      "name": "Reslice like",
+      "command-line-flag": "-rl"
+    },
+    {
+      "description": "Interpolation used when reslicing. Defaults to interpolate (trilinear).",
+      "value-key": "[RESAMPLE_TYPE]",
+      "type": "String",
+      "value-choices": [
+        "interpolate",
+        "nearest",
+        "vote",
+        "weighted",
+        "cubic"
+      ],
+      "optional": true,
+      "id": "resample_type",
+      "name": "Resample type",
+      "command-line-flag": "-rt"
+    },
+    {
+      "description": "Data type of the output volume. Without it the output inherits the input's type, or the reference's when -rl is given.",
+      "value-key": "[OUT_DATA_TYPE]",
+      "type": "String",
+      "value-choices": [
+        "uchar",
+        "short",
+        "int",
+        "float",
+        "rgb"
+      ],
+      "optional": true,
+      "id": "out_data_type",
+      "name": "Output data type",
+      "command-line-flag": "-odt"
     },
     {
       "command-line-flag": "-ro",
